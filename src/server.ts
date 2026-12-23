@@ -254,6 +254,17 @@ async function server() {
             res.send(node);
         });
 
+        app.post('/delete-memory-nodes', async (req: { body: { ids: number[] } }, res: any) => {
+            try {
+                const ids = (req.body.ids ?? []).map(id => +id).filter(id => Number.isFinite(id));
+                const result = await MEMORY_NODES_SERVICE.deleteNodesWithDescendants(ids);
+                res.send(result);
+            } catch (e) {
+                console.error('delete-memory-nodes failed', e);
+                res.status(500).send({ error: 'Failed to delete memory nodes' });
+            }
+        });
+
         app.post('/memory-node/:id/children', async (req: any, res: any) => {
             const parentId = +req.params.id;
             const name = String(req.body?.name ?? '').trim();
