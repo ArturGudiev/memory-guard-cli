@@ -65,6 +65,10 @@ async function server() {
         app.post('/update-cards-field', async (req: { body: { cards: Card[], field: 'count' | 'practiceCount' } }, res: any) => {
           const {cards, field} = req.body;
           console.log('HERE update-cards-field', cards, field );
+          if (!cards || cards.length === 0) {
+            res.send({answer: 'goodd'});
+            return;
+          }
           const updates: any[] = [];
           cards.forEach(card => {
             updates.push(
